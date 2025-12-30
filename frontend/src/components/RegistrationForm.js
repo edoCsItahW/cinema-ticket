@@ -56,44 +56,29 @@ function RegistrationForm({ onClose }) {
           <label
             htmlFor='name'
             className='block text-gray-700 text-sm mb-2'
-          ></label>
+          >用户名</label>
           <input
             type='text'
             id='name'
             name='name'
-            placeholder='Name'
+            placeholder='用户名'
             value={formData.name}
             onChange={handleChange}
             className='shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline'
             required
           />
         </div>
-        <div className='mb-4'>
-          <label
-            htmlFor='surname'
-            className='block text-gray-700 text-sm mb-2'
-          ></label>
-          <input
-            type='text'
-            id='surname'
-            name='surname'
-            placeholder='Surname'
-            value={formData.surname}
-            onChange={handleChange}
-            className='shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline'
-            required
-          />
-        </div>
+
         <div className='mb-4'>
           <label
             htmlFor='email'
             className='block text-gray-700 text-sm mb-2'
-          ></label>
+          >邮箱</label>
           <input
             type='email'
             id='email'
             name='email'
-            placeholder='Email Address'
+            placeholder='邮箱'
             value={formData.email}
             onChange={handleChange}
             className='shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline'
@@ -104,12 +89,12 @@ function RegistrationForm({ onClose }) {
           <label
             htmlFor='password'
             className='block text-gray-700 text-sm mb-2'
-          ></label>
+          >密码</label>
           <input
             type='password'
             id='password'
             name='password'
-            placeholder='Password'
+            placeholder='密码'
             value={formData.password}
             onChange={handleChange}
             className='shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline'
@@ -121,7 +106,7 @@ function RegistrationForm({ onClose }) {
             type='submit'
             className='bg-red-500 hover:bg-red-700 w-full text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline'
           >
-            Join
+            注册
           </button>
         </div>
       </form>

@@ -8,14 +8,14 @@ async function GetRecommendedMovies(userId) {
     });
 
     if (response.status === 404) {
-      console.log('User not found');
+      console.log('未找到用户');
       return null;
     }
 
     const data = await response.json();
     return data;
   } catch (error) {
-    console.error(error);
+    console.error('获取推荐电影时出错:',error);
     return null;
   }
 }

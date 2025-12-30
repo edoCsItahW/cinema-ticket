@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import FetchGenres from '../API/GetGenres';
-import RemoveUnwantedGenres from '../utils/RemoveNonCinemaGenres';
+import RemoveUnwantedGenres from '../utils/removeNonCinemaGenres';
 
 const Genres = ({ setGenreIds }) => {
   const [genres, setGenres] = useState([]);
@@ -35,23 +35,24 @@ const Genres = ({ setGenreIds }) => {
   };
 
   const genreEmojis = {
-    28: '💥', // Action
-    12: '🏞️', // Adventure
-    16: '📽️', // Animation
-    35: '😂', // Comedy
-    10751: '❤️', // Family
-    14: '🧙‍♂️', // Fantasy
-    9648: '🔍', // Mystery
-    878: '🤖', // Science Fiction
-    18: '🎭', // Drama
-    27: '👻', // Horror
-    53: '😱', // Thriller
-    10402: '🎵', // Music
-    36: '📜', // History
-    10752: '⚔️', // War
-    10749: '💑', // Romance
-    80: '🔫', // Crime
+    28: '💥', // 动作
+    12: '🏞️', // 冒险
+    16: '📽️', // 动画
+    35: '😂', // 喜剧
+    10751: '❤️', // 家庭
+    14: '🧙‍♂️', // 奇幻
+    9648: '🔍', // 悬疑
+    878: '🤖', // 科幻
+    18: '🎭', // 剧情
+    27: '👻', // 恐怖
+    53: '😱', // 惊悚
+    10402: '🎵', // 音乐
+    36: '📜', // 历史
+    10752: '⚔️', // 战争
+    10749: '💑', // 爱情
+    80: '🔫', // 西部
   };
+
 
   return (
     <div className='flex flex-wrap m-4 justify-between'>
@@ -64,6 +65,7 @@ const Genres = ({ setGenreIds }) => {
           onClick={() => handleGenreClick(index)}
         >
           {genreEmojis[genre.id]} {genre.name}
+
         </span>
       ))}
     </div>

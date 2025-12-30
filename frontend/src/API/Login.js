@@ -9,7 +9,7 @@ async function Login(BASE_URL, email, password) {
     });
 
     if (!response.ok) {
-      throw new Error('Invalid credentials');
+      throw new Error('无效的凭据');
     }
 
     const userData = await response.json();
@@ -23,7 +23,7 @@ async function Login(BASE_URL, email, password) {
 
     return userData;
   } catch (error) {
-    console.error(error);
+    console.error('登录时出错:',error);
   }
 }
 

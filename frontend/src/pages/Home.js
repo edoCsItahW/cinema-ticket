@@ -9,4 +9,5 @@ function Home({ searchText }) {
   );
 }
 
+
 export default Home;

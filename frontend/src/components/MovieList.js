@@ -67,7 +67,7 @@ const MovieList = ({ searchText }) => {
         </div>
       )}
 
-      <h1 className='text-left font-bold mb-4'>All Movies</h1>
+      <h1 className='text-left font-bold mb-4'>所有电影</h1>
       <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
         {movies.map((movie, index) => (
           <MovieCard key={movie.id} movie={movie} hallNumber={index} />
@@ -81,7 +81,7 @@ const MovieList = ({ searchText }) => {
           }`}
           disabled={page === 1}
         >
-          Previous
+          上一页
         </button>
         <button
           onClick={handleNextPage}
@@ -90,7 +90,7 @@ const MovieList = ({ searchText }) => {
           }`}
           disabled={page === totalPages}
         >
-          Next
+          下一页
         </button>
       </div>
     </div>

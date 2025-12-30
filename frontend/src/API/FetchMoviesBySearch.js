@@ -1,6 +1,6 @@
-import FilterValidMovies from '../utils/FilterValidMovies';
+import FilterValidMovies from '../utils/filterValidMovies';
 async function FetchMoviesBySearch(ACCESS_TOKEN, page, searchText) {
-  const url = `https://api.themoviedb.org/3/search/multi?api_key=${ACCESS_TOKEN}&language=en-US&query=${encodeURIComponent(
+  const url = `https://api.themoviedb.org/3/search/multi?api_key=${ACCESS_TOKEN}&language=zh-CN&query=${encodeURIComponent(
     searchText,
   )}&page=${page}&include_adult=false`;
 
@@ -20,7 +20,7 @@ async function FetchMoviesBySearch(ACCESS_TOKEN, page, searchText) {
 
     return { filteredMovies, totalPages: data.total_pages };
   } catch (error) {
-    console.error('Error fetching movies by search:', error);
+    console.error('按搜索获取电影时出错:', error);
     return null;
   }
 }

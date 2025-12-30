@@ -1,6 +1,6 @@
 import React from 'react';
 import MovieSessions from '../mockData/MovieSessions';
-import FormatDate from '../utils/FormatDate';
+import FormatDate from '../utils/formatDate';
 import RecommendedSessionInfo from './RecommendedSessionInfo';
 
 const RecommendedMovieCard = ({ movie, hallNumber }) => {
@@ -26,12 +26,12 @@ const RecommendedMovieCard = ({ movie, hallNumber }) => {
           </div>
           <div>
             <span className='text-gray-500'>
-              Release Date: {FormatDate(movie.release_date)}
+              上映日期: {FormatDate(movie.release_date)}
             </span>
           </div>
           <div>
             <span className='text-gray-500'>
-              Rating: {movie.vote_average.toFixed(1)}
+              评分: {movie.vote_average.toFixed(1)}
             </span>
           </div>
         </div>

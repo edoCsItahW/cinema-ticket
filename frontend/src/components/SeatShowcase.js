@@ -3,16 +3,16 @@ function SeatShowcase() {
     <div>
       <ul className='ShowCase'>
         <li>
-          <span className='seat' /> <small>Available</small>
+          <span className='seat' /> <small>可用</small>
         </li>
         <li>
-          <span className='seat recommended' /> <small>Recommended</small>
+          <span className='seat recommended' /> <small>推荐</small>
         </li>
         <li>
-          <span className='seat selected' /> <small>Selected</small>
+          <span className='seat selected' /> <small>已选</small>
         </li>
         <li>
-          <span className='seat occupied' /> <small>Occupied</small>
+          <span className='seat occupied' /> <small>已占用</small>
         </li>
       </ul>
     </div>

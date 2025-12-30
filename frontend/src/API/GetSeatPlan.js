@@ -11,15 +11,15 @@ async function GetSeatPlan(movieId, movieSession = {}) {
     );
 
     if (response.status === 404) {
-      console.log('Pre-saved seat plan not found');
+      console.log('未找到预保存的座位图');
       return null;
     }
 
     const data = await response.json();
-    console.log('Seat plan:', data);
+    console.log('座位图:', data);
     return data;
   } catch (error) {
-    console.error(error);
+    console.error('获取座位图时出错:',error);
     return null;
   }
 }

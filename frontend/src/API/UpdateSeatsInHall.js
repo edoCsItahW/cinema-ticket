@@ -10,12 +10,12 @@ async function updateOccupiedSeatsInHall(BASE_URL, hallUpdate) {
     });
 
     if (!response.ok) {
-      throw new Error('Failed to update occupied seats in the cinema hall');
+      throw new Error('更新影厅座位信息失败');
     }
 
     return true;
   } catch (error) {
-    console.error('Error updating occupied seats:', error);
+    console.error('更新座位信息出错:', error);
     return false;
   }
 }

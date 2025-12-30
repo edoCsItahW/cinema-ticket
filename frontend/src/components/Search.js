@@ -13,7 +13,7 @@ const Search = ({ onSearch }) => {
     <div className='mx-5'>
       <input
         type='text'
-        placeholder='Search...'
+        placeholder='搜索电影...'
         className='border-2 border-red-500 px-2 py-1 rounded-md h-10' 
         value={search}
         onChange={handleChange}

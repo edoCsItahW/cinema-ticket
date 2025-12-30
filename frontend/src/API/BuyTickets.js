@@ -1,3 +1,4 @@
+// 虽然不是用户直接可见，但日志信息可以改为中文便于调试
 async function BuyTickets(BASE_URL, formData) {
   try {
     const response = await fetch(`${BASE_URL}/order`, {
@@ -9,15 +10,14 @@ async function BuyTickets(BASE_URL, formData) {
     });
 
     if (response.ok) {
-      console.log('Order successful');
+      console.log('订单成功');
       return true;
     } else {
-      console.error('Order failed');
+      console.error('订单失败');
       return false;
     }
   } catch (error) {
-    console.error('Error occurred while ordering:', error);
-    return false;
+    console.error('下单时发生错误:', error);
   }
 }
 

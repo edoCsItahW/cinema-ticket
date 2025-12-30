@@ -42,7 +42,7 @@ function SeatPlan({ movie }) {
           setSeatPlan(data);
         }
       } catch (error) {
-        console.error('Error fetching seat plan:', error);
+        console.error('获取座位图出错:', error);
       }
     };
 
@@ -145,7 +145,7 @@ function SeatPlan({ movie }) {
           }, 2000);
         }
       } else {
-        console.error('Failed to update occupied seats in the database');
+        console.error('更新数据库中的已占用座位失败');
       }
     }
   };
@@ -154,7 +154,7 @@ function SeatPlan({ movie }) {
     <div className='flex flex-col items-center'>
       <div className='w-full md:w-1/2 lg:w-2/3 px-6'>
         <h2 className='mb-8 text-2xl font-semibold text-center'>
-          Choose your seats by clicking on the available seats
+          点击可选择座位
         </h2>
       </div>
 
@@ -173,9 +173,9 @@ function SeatPlan({ movie }) {
         <SeatShowcase />
 
         <p className='info mb-2 text-sm md:text-sm lg:text-base'>
-          You have selected{' '}
+          已选择{' '}
           <span className='count font-semibold'>{selectedSeats.length}</span>{' '}
-          seat{selectedSeats.length !== 1 ? 's' : ''}
+          个座位，位置{selectedSeats.length !== 1 ? 's' : ''}
           {selectedSeats.length === 0 ? '' : ':'}{' '}
           {selectedSeatText ? (
             <span className='selected-seats font-semibold'>
@@ -187,8 +187,8 @@ function SeatPlan({ movie }) {
           )}{' '}
           {selectedSeats.length > 0 && (
             <>
-              for the price of{' '}
-              <span className='total font-semibold'>{totalPrice}€</span>
+             总价{' '}
+              <span className='total font-semibold'>{totalPrice}¥</span>
             </>
           )}
         </p>
@@ -199,20 +199,20 @@ function SeatPlan({ movie }) {
               className='bg-green-500 hover:bg-green-700 text-white rounded px-3 py-2 text-sm font-semibold cursor-pointer'
               onClick={handleButtonClick}
             >
-              Buy at <span className='total font-semibold'>{totalPrice}€</span>
+              付款 <span className='total font-semibold'>{totalPrice}¥</span>
             </button>
           </div>
         ) : (
           <div>
             <p className='info text-sm md:text-sm lg:text-base'>
-              Please select a seat
+              请选择一个座位
             </p>
           </div>
         )}
 
         {successPopupVisible && (
           <div className='bg-green-500 text-white px-4 py-2 text-sm md:text-sm lg:text-base rounded absolute bottom-1/2 mb-8 mr-8 flex justify-center'>
-            Order Successful
+            订单完成
           </div>
         )}
       </div>

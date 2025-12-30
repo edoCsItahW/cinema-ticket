@@ -9,14 +9,14 @@ async function Register(BASE_URL, formData) {
     });
 
     if (response.ok) {
-      console.log('Registration successful');
+      console.log('注册成功');
       return true;
     } else {
-      console.error('Registration failed');
+      console.error('注册失败');
       return false;
     }
   } catch (error) {
-    console.error('Error occurred while registering:', error);
+    console.error('注册发生异常:', error);
     return false;
   }
 }

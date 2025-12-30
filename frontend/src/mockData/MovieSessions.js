@@ -22,11 +22,27 @@ function getRandomOffset(hallNumber, seed) {
 }
 
 function MovieSessions(movie, hallNumber) {
-  const language = '🔊 ' + movie.original_language.toUpperCase();
-  const currentTime = new Date(); 
-  const sessionStartTime = new Date(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate(), 9, 0, 0); 
-  const sessionEndTime = new Date(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate() + 1, 0, 0, 0); 
-  const sessionDuration = 195;
+  // 语言映射表
+  const languageMap = {
+    'en': '英语',
+    'zh': '中文',
+    'ja': '日语',
+    'ko': '韩语',
+    'fr': '法语',
+    'de': '德语',
+    'es': '西班牙语',
+    'ru': '俄语',
+    'it': '意大利语',
+    'te': '泰语'
+  };
+
+  const originalLang = movie.original_language.toLowerCase();
+  const language = '🔊 ' + (languageMap[originalLang] || originalLang.toUpperCase());
+
+  const currentTime = new Date();
+  const sessionStartTime = new Date(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate(), 9, 0, 0);
+  const sessionEndTime = new Date(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate() + 1, 0, 0, 0);
+  const sessionDuration = 195; // 电影时长+间隔时间（分钟）
   const movieSessions = [];
 
   const seed = hallNumber * 100;
