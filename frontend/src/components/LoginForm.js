@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Login from '../API/Login';
 
 function LoginForm({ onClose, onLogin }) {
@@ -9,18 +9,18 @@ function LoginForm({ onClose, onLogin }) {
   });
   const formRef = useRef(null);
 
-  const handleClickOutside = (event) => {
+  const handleClickOutside = useCallback((event) => {
     if (formRef.current && !formRef.current.contains(event.target)) {
       onClose();
     }
-  };
+  }, [onClose]);
 
   useEffect(() => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, []);
+  }, [handleClickOutside]); // 现在依赖项正确了
 
   const handleChange = (e) => {
     const {name, value} = e.target;
@@ -43,14 +43,13 @@ function LoginForm({ onClose, onLogin }) {
         onClose();
         onLogin(userData);
       } else {
-        console.error('登录失败');
+        alert('登录失败：请检查邮箱和密码');
       }
     } catch (error) {
       console.error('登录发生异常：',error);
+      alert(error.message || '登录失败，请重试');
     }
   };
-
-  // ... 其他代码不变 ...
 
   return (
       <div className='container mx-auto mt-5' ref={formRef}>

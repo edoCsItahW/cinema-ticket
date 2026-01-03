@@ -12,6 +12,23 @@ function App() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
+    if (!localStorage.getItem('users')) {
+      localStorage.setItem('users', JSON.stringify([
+        {
+          id: '1',
+          name: '测试用户',
+          email: 'test@example.com',
+          password: '123456',
+          phone: '13800138000',
+          createdAt: new Date().toISOString()
+        }
+      ]));
+    }
+
+    if (!localStorage.getItem('userOrders')) {
+      localStorage.setItem('userOrders', JSON.stringify([]));
+    }
+
     const loggedInUser = isLoggedIn();
     if (loggedInUser) {
       setUser(loggedInUser);
@@ -33,24 +50,24 @@ function App() {
   };
 
   return (
-    <div className='App'>
-      <BrowserRouter>
-        <NavBar
-          user={user}
-          onSearch={handleSearch}
-          onLogin={handleLogin}
-          onLogout={handleLogout}
-        />
-        <Routes>
-          <Route
-            path='/'
-            element={<Home searchText={searchText} user={user} />}
+      <div className='App'>
+        <BrowserRouter>
+          <NavBar
+              user={user}
+              onSearch={handleSearch}
+              onLogin={handleLogin}
+              onLogout={handleLogout}
           />
-          <Route path='/movie/:id' element={<MovieDetails />} />
-        </Routes>
-        <Footer />
-      </BrowserRouter>
-    </div>
+          <Routes>
+            <Route
+                path='/'
+                element={<Home searchText={searchText} user={user} />}
+            />
+            <Route path='/movie/:id' element={<MovieDetails />} />
+          </Routes>
+          <Footer />
+        </BrowserRouter>
+      </div>
   );
 }
 
